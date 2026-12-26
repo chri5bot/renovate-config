@@ -91,14 +91,13 @@
       "groupName": "bun"
     },
     {
-      "description": "Docker digest updates carry no release timestamp of their own, so renovate/stability-days never passed. Only version-like Docker Hub tags are released: their push date still holds a digest younger than minimumReleaseAge at lookup. Tags such as latest and other registries have no date and stay pending.",
+      "description": "Docker digest updates carry no release timestamp of their own, so renovate/stability-days never passed. Only digests whose tag has a known date (Docker Hub push date) are released: the lookup still holds them until that date is older than minimumReleaseAge. Digests with no date stay pending.",
       "matchDatasources": [
         "docker"
       ],
-      "matchPackageNames": [
-        "!/^[^/]*[.:][^/]*\\//"
+      "matchJsonata": [
+        "$exists(currentVersionTimestamp)"
       ],
-      "matchCurrentValue": "/^v?\\d/",
       "matchUpdateTypes": [
         "digest"
       ],
