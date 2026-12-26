@@ -89,6 +89,29 @@
         "oven-sh/bun"
       ],
       "groupName": "bun"
+    },
+    {
+      "description": "Docker digest updates carry no release timestamp of their own, so renovate/stability-days never passed. Only digests whose tag has a known date (Docker Hub push date) are released: the lookup still holds them until that date is older than minimumReleaseAge. Digests with no date stay pending.",
+      "matchDatasources": [
+        "docker"
+      ],
+      "matchJsonata": [
+        "$exists(currentVersionTimestamp)"
+      ],
+      "matchUpdateTypes": [
+        "digest"
+      ],
+      "minimumReleaseAgeBehaviour": "timestamp-optional"
+    },
+    {
+      "description": "Lock file maintenance has no release timestamp, so renovate/stability-days never passed. Renovate cannot check the age of what the package manager resolves; only the package manager can.",
+      "matchUpdateTypes": [
+        "lockFileMaintenance"
+      ],
+      "minimumReleaseAgeBehaviour": "timestamp-optional",
+      "prBodyNotes": [
+        "⚠️ Renovate did not check the release age of the packages in this lockfile. Merge only when the last commit of this PR is at least 3 days old, or when this repository enforces a minimum release age of at least 3 days in its package manager (`minimumReleaseAge` in `bunfig.toml`, `exclude-newer` for uv)."
+      ]
     }
   ],
   "rebaseWhen": "conflicted",
